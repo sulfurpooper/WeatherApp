@@ -1,3 +1,8 @@
+# ============================================
+# PyQt5 WeatherApp
+# GitHub: https://github.com/sulfurpooper/WeatherApp
+# Author: sulfurpooper
+# ============================================
 import os
 import sys
 import requests 
