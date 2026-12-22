@@ -66,7 +66,6 @@ If `python` doesn't work, try `python3`.
 **Note:** The API key must be set again whenever you open a new terminal session.
 
 ## Recent Updates
-### Recent Updates
 - Added input validation to prevent invalid city names.
 - Added word-by-word validation using `split()` and `isalpha()`.
 - Prevented API requests when the input contains numbers or special characters.
