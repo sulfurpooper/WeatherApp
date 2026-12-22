@@ -103,8 +103,10 @@ class WeatherApp(QWidget):
         condition = self.data["current"]["condition"]["text"]
         wind = self.data["current"]["wind_kph"]
         direction = self.data["current"]["wind_dir"]
-        
-        self.describe_label.setText(f"{city}/{country}\n{hour_minute} {day_night}\n{condition}\nWind Speed: {wind}\nWind Direction: {direction}\nHumidity: {humidity}%\nUV: {uv}")
+        tempeture = self.data["current"]["temp_c"]
+
+        self.describe_label.setText(f"\n{tempeture}°C\n{city}/{country}\n{hour_minute} {day_night}\n{condition}\
+                                    \nWind Speed: {wind} Km/h\nWind Direction: {direction}\nHumidity: {humidity}%\nUV: {uv}")
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
