@@ -76,6 +76,7 @@ class WeatherApp(QWidget):
             if not word.isalpha():
                 valid = False
                 break
+        
         if not valid:
             self.describe_label.setText(f"Input should consist only of letters ")
         else:
