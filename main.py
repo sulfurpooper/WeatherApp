@@ -15,7 +15,6 @@ class WeatherApp(QWidget):
         self.city_name = QLabel("Enter City Name", self)
         self.city_input = QLineEdit(self)
         self.weather_button = QPushButton("Get Weather", self)
-        self.temp_label = QLabel(self)
         self.describe_label = QLabel(self)
         self.time_label = QLabel(self)
         self.data = None
@@ -29,7 +28,6 @@ class WeatherApp(QWidget):
         vbox.addWidget(self.city_name)
         vbox.addWidget(self.city_input)
         vbox.addWidget(self.weather_button)
-        vbox.addWidget(self.temp_label)
         vbox.addWidget(self.describe_label)
         vbox.addWidget(self.time_label)
 
@@ -37,7 +35,6 @@ class WeatherApp(QWidget):
 
         self.city_name.setAlignment(Qt.AlignCenter)
         self.city_input.setAlignment(Qt.AlignCenter)
-        self.temp_label.setAlignment(Qt.AlignCenter)
         self.describe_label.setAlignment(Qt.AlignCenter)
         self.time_label.setAlignment(Qt.AlignCenter)
 
@@ -45,7 +42,6 @@ class WeatherApp(QWidget):
         self.city_name.setObjectName("city_name")
         self.city_input.setObjectName("city_input")
         self.weather_button.setObjectName("weather_button")
-        self.temp_label.setObjectName("temp_label")
         self.describe_label.setObjectName("describe_label")
 
         self.setStyleSheet("""
@@ -65,20 +61,32 @@ class WeatherApp(QWidget):
         """)
 
         self.weather_button.clicked.connect(self.get_weather)
-        self.weather_button.clicked.connect(self.describe_weather)
 
     def get_weather(self):
         city = self.city_input.text().capitalize().strip()
+        words = city.split()
+        valid = True
         api_key = os.getenv("WEATHER_API_KEY")
 
         if not api_key:
-            self.temp_label.setText("API key not configured!")
+            self.describe_label.setText("API key not configured!")
             return
-
-        request = requests.get(f"https://api.weatherapi.com/v1/forecast.json?key={api_key}&q={city}&days=3&aqi=no&alerts=yes")
-        self.data = request.json()
-        tempeture = self.data["current"]["temp_c"]
-        self.temp_label.setText(str(f"{tempeture}°C"))
+        
+        for word in words:
+            if not word.isalpha():
+                valid = False
+                break
+        if not valid:
+            self.describe_label.setText(f"Input should consist only of letters ")
+        else:
+            self.request = requests.get(f"https://api.weatherapi.com/v1/forecast.json?key={api_key}&q={city}&days=3&aqi=no&alerts=yes")
+            self.data = self.request.json()
+            if "error" in self.data:
+                view_message = self.data["error"]["message"] # message
+                api_error_code = self.data["error"]["code"] # error code
+                self.describe_label.setText(f"Code: {api_error_code}\nMessage:\n{view_message}")
+            else:
+                self.describe_weather()
     
     def describe_weather(self):
         local_time = self.data["location"]["localtime"]
